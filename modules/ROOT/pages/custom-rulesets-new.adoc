@@ -3,6 +3,8 @@ ifndef::env-site,env-github[]
 :imagesdir: ../assets/images
 endif::[]
 
+Before creating a custom ruleset, ensure the data you need to validate is accessible for your target service type. See xref:create-custom-rulesets.adoc#ruleset-coverage[Ruleset Coverage by Service Type] to understand what data is available for validation.
+
 To create a completely new custom ruleset that isn't based on an existing one, use one of the following approaches:
 
 * Search the https://ideas.salesforce.com/s/search[MuleSoft Ideas Portal^] for ideas for new rulesets. If you don't find your idea there, consider submitting your idea in the MuleSoft Ideas Portal.

@@ -8,6 +8,48 @@ If you need a ruleset other than those provided, you can create your own custom 
 
 To change a rule's severity, customize the ruleset in a profile instead. See xref:create-profiles.adoc#customize-rule-severity[Applying Rulesets to Identified APIs]. If you copy a published ruleset and modify it, your custom ruleset doesn't receive updates to the original ruleset.
 
+== Ruleset Coverage by Service Type
+
+Custom rulesets support validation across multiple service types, but the accessible data varies by service type. When creating a custom ruleset, consider what data is available for validation on the services you want to govern.
+
+=== REST APIs, AsyncAPIs, HTTP APIs, GraphQL, and gRPC APIs
+
+For traditional APIs, custom rulesets have full access to the API specification and related metadata:
+
+* Complete specification structure (operations, parameters, schemas, security, etc.)
+* Project metadata (name, version, description, etc.)
+* Catalog information (tags, categories, custom attributes, dependencies)
+* API instances and runtime configuration (policies, environments, etc.)
+
+=== MCP Servers
+
+For MCP (Model Context Protocol) servers, custom rulesets can validate:
+
+* Server capabilities (tools, resources, prompts)
+* Tool definitions (name, description, input schemas)
+* Resource definitions (name, description, MIME type, URI)
+* Prompt definitions (name, description, arguments)
+* Project metadata and catalog information
+
+=== A2A Agents
+
+For A2A (Agent-to-Agent) agents, custom rulesets currently have access to:
+
+* Agent metadata from `metadata.json`
+* Agent actions and action configuration
+* Custom properties and extensions defined in the agent card
+
+NOTE: Custom rulesets for A2A agents cannot access the full A2A card structure at this time. If you need validation rules for properties not available through `metadata.json`, consider submitting your use case to the https://ideas.salesforce.com/s/search[MuleSoft Ideas Portal^].
+
+=== External Instances and Gateways
+
+For external service instances and gateway deployments, custom rulesets can validate:
+
+* Instance metadata and labels
+* Policy configuration and ordering
+* Environment and deployment information
+* Alert and notification settings
+
 == Before You Begin 
 
 By writing your own rules, you can govern your APIs with your organization's specific regulations and standards. Take some time to get familiar with the ruleset development CLI commands and ruleset language concepts before you start customizing rulesets.
