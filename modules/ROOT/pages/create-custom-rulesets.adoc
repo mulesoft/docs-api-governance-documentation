@@ -8,25 +8,63 @@ If you need a ruleset other than those provided, you can create your own custom 
 
 To change a rule's severity, customize the ruleset in a profile instead. See xref:create-profiles.adoc#customize-rule-severity[Applying Rulesets to Identified APIs]. If you copy a published ruleset and modify it, your custom ruleset doesn't receive updates to the original ruleset.
 
-== Before You Begin 
+== Ruleset Coverage by Service Type
 
-By writing your own rules, you can govern your APIs with your organization's specific regulations and standards. Take some time to get familiar with the ruleset development CLI commands and ruleset language concepts before you start customizing rulesets.
+Custom rulesets support validation across multiple service types, but the accessible data varies by service type. When creating a custom ruleset, consider what data is available for validation on the services you want to govern.
 
-You can also submit your ideas for rulesets you would like MuleSoft to provide in future releases on the https://ideas.salesforce.com/s/search[MuleSoft Ideas Portal^]. 
+=== REST APIs, AsyncAPIs, HTTP APIs, GraphQL, and gRPC APIs
 
-When you're ready to get started:
+For traditional APIs, custom rulesets have full access to the API specification and related metadata:
 
-. If you plan to create completely new custom rulesets that aren't based on existing ones, follow the https://github.com/aml-org/amf-custom-validator/blob/develop/docs/validation_tutorial/validation.md[AMF Rulesets tutorial^] to install the ruleset development CLI.
-. Install Anypoint CLI. You'll need this to validate your custom rulesets, generate their documentation, and publish them to Exchange.
+* Complete specification structure (operations, parameters, schemas, security, etc.)
+* Project metadata (name, version, description, etc.)
+* Catalog information (tags, categories, custom attributes, dependencies)
+* API instances and runtime configuration (policies, environments, etc.)
+
+=== MCP Servers
+
+For MCP servers, custom rulesets can validate:
+
+* Server capabilities (tools, resources, prompts)
+* Tool definitions (name, description, input schemas)
+* Resource definitions (name, description, MIME type, URI)
+* Prompt definitions (name, description, arguments)
+* Project metadata and catalog information
+
+=== A2A Agents
+
+For A2A agents, custom rulesets have access to:
+
+* Agent metadata from `metadata.json`
+* Agent actions and action configuration
+* Custom properties and extensions defined in the agent card
+
+NOTE: Custom rulesets for A2A agents can't access the full A2A card structure. 
+
+=== External Instances and Gateways
+
+For external service instances and gateway deployments, custom rulesets can validate:
+
+* Instance metadata and labels
+* Policy configuration and ordering
+* Environment and deployment information
+* Alert and notification settings
+
+== Before You Begin
+
+Write your own rules to govern your APIs using your company's regulations and standards. Before you customize rulesets, review the ruleset development CLI commands and ruleset language concepts, and complete these prerequisites:
+
+* To create custom rulesets from scratch, follow the https://github.com/aml-org/amf-custom-validator/blob/develop/docs/validation_tutorial/validation.md[AMF Rulesets tutorial^] to install the ruleset development CLI.
+* Install Anypoint CLI to validate your custom rulesets, generate their documentation, and publish them to Exchange.
 
 == Create a Custom Ruleset
 
-To create a custom ruleset, use one of the following approaches:
+To create a custom ruleset, use one of these approaches:
 
 * xref:custom-rulesets-modify.adoc[]
 * xref:custom-rulesets-new.adoc[]
 
-After you modify or create a custom ruleset, you must validate it to ensure the code is correct, generate its documentation, and then publish it to Exchange. See xref:custom-rulesets-validate-and-publish.adoc[].
+After you modify or create a custom ruleset, validate the code, generate the documentation, and publish to Exchange. See xref:custom-rulesets-validate-and-publish.adoc[].
 
 == See Also
 
