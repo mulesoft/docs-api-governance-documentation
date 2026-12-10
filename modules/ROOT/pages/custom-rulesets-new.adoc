@@ -3,7 +3,7 @@ ifndef::env-site,env-github[]
 :imagesdir: ../assets/images
 endif::[]
 
-Before creating a custom ruleset, ensure the data you need to validate is accessible for your target service type. See xref:create-custom-rulesets.adoc#ruleset-coverage[Ruleset Coverage by Service Type] to understand what data is available for validation.
+Before you create a custom ruleset, verify that the data to validate is available for your target service type. See xref:create-custom-rulesets.adoc#ruleset-coverage[Ruleset Coverage by Service Type].
 
 To create a completely new custom ruleset that isn't based on an existing one, use one of the following approaches:
 
