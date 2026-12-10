@@ -6,7 +6,7 @@
 We updated the terminology in the API Governance UI to reflect a broader range of asset types. Where Governance previously used "APIs," it now uses "Services." There are no changes to functionality. During this transition, this documentation includes a mix of the new and previous terms.
 
 
-Anypoint API Governance is a component of Anypoint Platform that lets you apply governance rules to your services, including APIs, agents, MCP servers, and gateways, as part of the service lifecycle. See xref:create-custom-rulesets.adoc#ruleset-coverage[Ruleset Coverage by Service Type] to understand what data is available for validation when creating custom rulesets for different service types.
+Anypoint API Governance is a component of Anypoint Platform that lets you apply governance rules to your services, including APIs, agents, MCP servers, and gateways, as part of the service lifecycle. See xref:create-custom-rulesets.adoc#ruleset-coverage-by-service-type[Ruleset Coverage by Service Type] to understand what data is available for validation when creating custom rulesets for different service types.
 
 With Anypoint API Governance:
 
