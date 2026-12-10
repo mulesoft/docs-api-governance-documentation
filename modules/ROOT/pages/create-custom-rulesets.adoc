@@ -64,7 +64,7 @@ To create a custom ruleset, use one of these approaches:
 * xref:custom-rulesets-modify.adoc[]
 * xref:custom-rulesets-new.adoc[]
 
-After you modify or create a custom ruleset, validate it to make sure that the code is correct, generate its documentation, and publish it to Exchange. See xref:custom-rulesets-validate-and-publish.adoc[].
+After you modify or create a custom ruleset, validate the code, generate the documentation, and publish to Exchange. See xref:custom-rulesets-validate-and-publish.adoc[].
 
 == See Also
 
