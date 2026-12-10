@@ -23,7 +23,7 @@ For traditional APIs, custom rulesets have full access to the API specification 
 
 === MCP Servers
 
-For MCP (Model Context Protocol) servers, custom rulesets can validate:
+For MCP servers, custom rulesets can validate:
 
 * Server capabilities (tools, resources, prompts)
 * Tool definitions (name, description, input schemas)
@@ -33,13 +33,13 @@ For MCP (Model Context Protocol) servers, custom rulesets can validate:
 
 === A2A Agents
 
-For A2A (Agent-to-Agent) agents, custom rulesets currently have access to:
+For A2A agents, custom rulesets have access to:
 
 * Agent metadata from `metadata.json`
 * Agent actions and action configuration
 * Custom properties and extensions defined in the agent card
 
-NOTE: Custom rulesets for A2A agents cannot access the full A2A card structure at this time. If you need validation rules for properties not available through `metadata.json`, consider submitting your use case to the https://ideas.salesforce.com/s/search[MuleSoft Ideas Portal^].
+NOTE: Custom rulesets for A2A agents can't access the full A2A card structure. 
 
 === External Instances and Gateways
 
@@ -50,25 +50,21 @@ For external service instances and gateway deployments, custom rulesets can vali
 * Environment and deployment information
 * Alert and notification settings
 
-== Before You Begin 
+== Before You Begin
 
-By writing your own rules, you can govern your APIs with your organization's specific regulations and standards. Take some time to get familiar with the ruleset development CLI commands and ruleset language concepts before you start customizing rulesets.
+Write your own rules to govern your APIs using your company's regulations and standards. Before you customize rulesets, review the ruleset development CLI commands and ruleset language concepts, and complete these prerequisites:
 
-You can also submit your ideas for rulesets you would like MuleSoft to provide in future releases on the https://ideas.salesforce.com/s/search[MuleSoft Ideas Portal^]. 
-
-When you're ready to get started:
-
-. If you plan to create completely new custom rulesets that aren't based on existing ones, follow the https://github.com/aml-org/amf-custom-validator/blob/develop/docs/validation_tutorial/validation.md[AMF Rulesets tutorial^] to install the ruleset development CLI.
-. Install Anypoint CLI. You'll need this to validate your custom rulesets, generate their documentation, and publish them to Exchange.
+* To create custom rulesets from scratch, follow the https://github.com/aml-org/amf-custom-validator/blob/develop/docs/validation_tutorial/validation.md[AMF Rulesets tutorial^] to install the ruleset development CLI.
+* Install Anypoint CLI to validate your custom rulesets, generate their documentation, and publish them to Exchange.
 
 == Create a Custom Ruleset
 
-To create a custom ruleset, use one of the following approaches:
+To create a custom ruleset, use one of these approaches:
 
 * xref:custom-rulesets-modify.adoc[]
 * xref:custom-rulesets-new.adoc[]
 
-After you modify or create a custom ruleset, you must validate it to ensure the code is correct, generate its documentation, and then publish it to Exchange. See xref:custom-rulesets-validate-and-publish.adoc[].
+After you modify or create a custom ruleset, validate it to make sure that the code is correct, generate its documentation, and publish it to Exchange. See xref:custom-rulesets-validate-and-publish.adoc[].
 
 == See Also
 
